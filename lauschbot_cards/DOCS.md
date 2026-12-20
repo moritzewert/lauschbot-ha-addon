@@ -36,14 +36,15 @@ Verwalte NFC-Karten für Hörbücher, Alben, Playlists und Titel mit **Music Ass
 
 - **Neue Karte**: UID vom Reader übernehmen, Music-Assistant-Link einfügen → **Auflösen** → speichern
 - **Import**: „Aus Home Assistant importieren“ lädt bestehende `karten`-Einträge aus dem Script und holt fehlende Cover von Music Assistant (wenn `ma_url`/`ma_token` gesetzt)
-- **Cover nachladen**: füllt leere `cover_url`-Felder nachträglich aus Music Assistant nach (auch automatisch im Hintergrund beim Start)
+- **Cover nachladen**: füllt fehlende Cover nachträglich aus Music Assistant nach (auch automatisch im Hintergrund beim Start)
 - **Testen**: startet `music_assistant.play_media` auf `player_entity` (Fallback: Play-Script)
-- Cover-Bilder werden über `./api/cover` proxied (absolute URLs und relative MA-`/imageproxy/…`-Pfade), damit HTTPS-Ingress keine Mixed-Content-Blockaden gegen HTTP-MA auslöst
+- Cover-Bilder werden serverseitig über `./api/cards/{uid}/cover` (gespeicherte Karten) bzw. `./api/cover-preview/{preview_id}` (nach Auflösen) gestreamt — tokenisierte Upstream-URLs erscheinen nie im Browser oder in API-JSON
+- UIDs werden kanonisch als Großbuchstaben-Hex-Bytepaare mit Bindestrichen gespeichert (`D1-77-9A-7B`); beim Start werden hyphenlose v1.0.1-UIDs migriert
 
 ## Daten
 
-- UI-Metadaten (Cover, Notiz, Kartennummer, Quell-Link) liegen in `/data/cards.json`
-- Abspielbare Felder (`media_id`, `media_type`, `title`, optional `abs_item_id`) werden in das HA-Script geschrieben
+- UI-Metadaten (Cover-URL nur serverseitig, Notiz, Kartennummer, Quell-Link) liegen in `/data/cards.json`
+- Abspielbare Felder (`media_id`, `media_type`, `title`, optional `abs_item_id`) werden unter hyphenierten UID-Keys in das HA-Script geschrieben
 
 ## Fehlerbehebung
 

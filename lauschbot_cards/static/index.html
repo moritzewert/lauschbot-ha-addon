@@ -65,7 +65,7 @@
           <div class="field-row">
             <label class="field grow">
               <span>UID</span>
-              <input type="text" name="uid" id="field-uid" required placeholder="z. B. 04A1B2C3D4" />
+              <input type="text" name="uid" id="field-uid" required placeholder="z. B. 04-A1-B2-C3" />
             </label>
             <button type="button" class="btn secondary" id="btn-read-uid">
               Aktuelle Karte übernehmen
@@ -107,10 +107,12 @@
             <input type="text" name="media_id" id="field-media-id" required placeholder="library://…" />
           </label>
 
-          <label class="field">
-            <span>Cover-URL</span>
-            <input type="url" name="cover_url" id="field-cover-url" placeholder="http://…" />
-          </label>
+          <div class="field">
+            <span>Cover</span>
+            <input type="hidden" name="preview_id" id="field-preview-id" value="" />
+            <div id="cover-preview" class="cover-preview" hidden></div>
+            <p class="hint" id="cover-hint">Cover wird beim Auflösen vom Server geladen (kein Token im Browser).</p>
+          </div>
 
           <div class="grid-2">
             <label class="field">
