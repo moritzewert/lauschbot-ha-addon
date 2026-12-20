@@ -352,6 +352,18 @@ main {
   color: var(--danger);
 }
 
+.cover-preview {
+  margin-top: 0.35rem;
+}
+
+.cover-preview .cover {
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
 .form-actions {
   display: flex;
   justify-content: flex-end;

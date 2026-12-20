@@ -32,9 +32,11 @@ Ausführliche Nutzungshinweise: [`lauschbot_cards/DOCS.md`](lauschbot_cards/DOCS
 
 ## Funktionen
 
-- Kartenliste mit Cover (proxied), Medientyp-Badge, UID, Notiz/Kartennummer
+- Kartenliste mit Cover (serverseitig gestreamt), Medientyp-Badge, hyphenierte UID, Notiz/Kartennummer
 - Suche, Bearbeiten, Löschen, **Testen**, **Cover nachladen**
 - Fehlende Cover automatisch von Music Assistant nachladen (Start, Import, manueller Button)
+- Cover-URLs mit Query-Tokens bleiben serverseitig — API/DOM sehen nur `has_cover` / Cover-Endpoints
+- UIDs kanonisch als `XX-XX-XX-XX` (kompatibel mit ESPHome RC522); v1.0.1-hyphenlose UIDs werden beim Start migriert
 - **Aktuelle Karte übernehmen** vom NFC-Reader
 - Music-Assistant-Links/URIs auflösen (`library://…`, Provider-URIs, Frontend-Hash-URLs inkl. Instanz-IDs wie `apple_music--…`)
 - Persistenz in `/data/cards.json` + Sync von `sequence[0].variables.karten` im Play-Script

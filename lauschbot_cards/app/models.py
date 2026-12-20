@@ -36,7 +36,7 @@ class CardCreate(BaseModel):
     media_id: str
     media_type: MediaType
     title: str
-    cover_url: str = ""
+    preview_id: str | None = None
     abs_item_id: str = ""
     source_link: str = ""
     note: str = ""
@@ -48,7 +48,7 @@ class CardUpdate(BaseModel):
     media_id: str | None = None
     media_type: MediaType | None = None
     title: str | None = None
-    cover_url: str | None = None
+    preview_id: str | None = None
     abs_item_id: str | None = None
     source_link: str | None = None
     note: str | None = None
@@ -60,6 +60,8 @@ class ResolveRequest(BaseModel):
 
 
 class ResolveResponse(BaseModel):
+    """Internal MA resolve result. Never serialize cover_url to browser clients."""
+
     title: str
     media_id: str
     media_type: MediaType
