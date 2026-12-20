@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hörbuch-Karten</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./static/style.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <header class="top">
+      <div class="brand-block">
+        <p class="brand">Lauschbot</p>
+        <h1>Hörbuch-Karten</h1>
+        <p class="lede">NFC-Karten für Music Assistant verwalten</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn ghost" id="btn-import" title="Karten aus dem Home-Assistant-Script laden">
+          Aus Home Assistant importieren
+        </button>
+        <button type="button" class="btn primary" id="btn-new">Neue Karte</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Suche">
+        <label class="search">
+          <span class="sr-only">Karten suchen</span>
+          <input
+            type="search"
+            id="search"
+            placeholder="Suchen nach Titel, UID, Notiz…"
+            autocomplete="off"
+          />
+        </label>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="list-view">
+        <div id="card-list" class="card-list"></div>
+        <p class="empty" id="empty" hidden>Noch keine Karten. Lege die erste NFC-Karte an.</p>
+      </section>
+
+      <section id="form-view" class="form-view" hidden>
+        <form id="card-form" novalidate>
+          <header class="form-header">
+            <h2 id="form-title">Karte bearbeiten</h2>
+            <button type="button" class="btn ghost" id="btn-cancel">Zurück</button>
+          </header>
+
+          <div class="field-row">
+            <label class="field grow">
+              <span>UID</span>
+              <input type="text" name="uid" id="field-uid" required placeholder="z. B. 04A1B2C3D4" />
+            </label>
+            <button type="button" class="btn secondary" id="btn-read-uid">
+              Aktuelle Karte übernehmen
+            </button>
+          </div>
+          <p class="hint" id="uid-hint"></p>
+
+          <label class="field">
+            <span>Music-Assistant-Link oder URI</span>
+            <div class="field-row">
+              <input
+                type="text"
+                id="field-ma-link"
+                class="grow"
+                placeholder="https://…/#/albums/… oder library://album/…"
+              />
+              <button type="button" class="btn secondary" id="btn-resolve">Auflösen</button>
+            </div>
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Titel</span>
+              <input type="text" name="title" id="field-title" required />
+            </label>
+            <label class="field">
+              <span>Medientyp</span>
+              <select name="media_type" id="field-media-type" required>
+                <option value="audiobook">Hörbuch</option>
+                <option value="album">Album</option>
+                <option value="playlist">Playlist</option>
+                <option value="track">Titel</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Media-ID</span>
+            <input type="text" name="media_id" id="field-media-id" required placeholder="library://…" />
+          </label>
+
+          <label class="field">
+            <span>Cover-URL</span>
+            <input type="url" name="cover_url" id="field-cover-url" placeholder="http://…" />
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Kartennummer</span>
+              <input type="text" name="card_number" id="field-card-number" />
+            </label>
+            <label class="field">
+              <span>ABS Item-ID (optional)</span>
+              <input type="text" name="abs_item_id" id="field-abs-item-id" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Notiz</span>
+            <input type="text" name="note" id="field-note" />
+          </label>
+
+          <label class="field">
+            <span>Quell-Link</span>
+            <input type="text" name="source_link" id="field-source-link" />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="btn-save">Speichern</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden role="status" aria-live="assertive"></div>
+    <script src="./static/app.js" type="module"></script>
+  </body>
+</html>
