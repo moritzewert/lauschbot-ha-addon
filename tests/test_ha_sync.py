@@ -120,3 +120,17 @@ def test_cards_to_karten_and_import_roundtrip_metadata():
     assert imported[0].uid == "CCDD"
     assert imported[0].abs_item_id == "z"
     assert imported[0].cover_url == ""
+
+
+def test_karten_to_cards_normalizes_uid_separators():
+    imported = karten_to_cards(
+        {
+            "04:a1:b2:c3": {
+                "media_id": "library://album/1",
+                "media_type": "album",
+                "title": "A",
+            }
+        }
+    )
+    assert len(imported) == 1
+    assert imported[0].uid == "04A1B2C3"

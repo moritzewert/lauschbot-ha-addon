@@ -6,6 +6,7 @@ import copy
 from typing import Any
 
 from .models import Card
+from .uid import normalize_uid
 
 
 def karten_entry_from_card(card: Card) -> dict[str, Any]:
@@ -25,15 +26,18 @@ def karten_to_cards(karten: dict[str, Any] | None) -> list[Card]:
     for uid, entry in karten.items():
         if not isinstance(entry, dict):
             continue
+        normalized = normalize_uid(str(uid))
+        if not normalized:
+            continue
         media_type = str(entry.get("media_type") or "track")
         if media_type not in {"audiobook", "album", "playlist", "track"}:
             media_type = "track"
         cards.append(
             Card(
-                uid=str(uid).upper(),
+                uid=normalized,
                 media_id=str(entry.get("media_id") or ""),
                 media_type=media_type,  # type: ignore[arg-type]
-                title=str(entry.get("title") or uid),
+                title=str(entry.get("title") or normalized),
                 abs_item_id=str(entry.get("abs_item_id") or ""),
             )
         )

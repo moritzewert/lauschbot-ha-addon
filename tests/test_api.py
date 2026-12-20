@@ -139,6 +139,46 @@ def test_test_play_calls_music_assistant(api_client):
     assert data["entity_id"] == "media_player.test"
 
 
+def test_test_play_finds_imported_uid_with_separators(api_client):
+    """Imported HA UIDs may keep separators; lookup must normalize both sides."""
+    from app.models import Card
+    from app.storage import save_cards
+
+    settings = api_client.app.state.settings
+    save_cards(
+        settings.cards_path,
+        [
+            Card(
+                uid="04:A1:B2:C3",
+                media_id="library://album/1",
+                media_type="album",
+                title="Separated",
+            )
+        ],
+    )
+    response = api_client.post("/api/test-play", json={"uid": "04:A1:B2:C3"})
+    assert response.status_code == 200, response.text
+    assert response.json()["ok"] is True
+    domain, service, data = api_client.mock_transport.services[-1]
+    assert domain == "music_assistant"
+    assert service == "play_media"
+    assert data["media_id"] == "library://album/1"
+
+
+def test_test_play_accepts_media_fields_without_uid_lookup(api_client):
+    response = api_client.post(
+        "/api/test-play",
+        json={
+            "media_id": "library://track/42",
+            "media_type": "track",
+        },
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["via"] == "music_assistant.play_media"
+    _, _, data = api_client.mock_transport.services[-1]
+    assert data["media_id"] == "library://track/42"
+
+
 def test_cover_proxy(api_client):
     response = api_client.get(
         "/api/cover", params={"url": "http://ma.test:8095/img/cover.jpg"}

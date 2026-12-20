@@ -259,7 +259,11 @@ async function testPlay(card) {
   try {
     const result = await api("test-play", {
       method: "POST",
-      body: JSON.stringify({ uid: card.uid }),
+      body: JSON.stringify({
+        uid: card.uid,
+        media_id: card.media_id,
+        media_type: card.media_type,
+      }),
     });
     showToast(
       result.via === "script"
@@ -282,12 +286,29 @@ async function importFromHa() {
   }
 }
 
+async function refreshCovers() {
+  try {
+    setStatus("Cover werden nachgeladen…");
+    const result = await api("refresh-covers", { method: "POST", body: "{}" });
+    const updated = result.updated ?? 0;
+    showToast(
+      updated
+        ? `${updated} Cover nachgeladen.`
+        : "Keine fehlenden Cover gefunden (oder bereits vorhanden).",
+    );
+    await loadCards();
+  } catch (err) {
+    showToast(err.message || "Cover nachladen fehlgeschlagen.", true);
+  }
+}
+
 document.getElementById("btn-new").addEventListener("click", () => showForm());
 document.getElementById("btn-cancel").addEventListener("click", () => {
   showList();
   loadCards();
 });
 document.getElementById("btn-import").addEventListener("click", importFromHa);
+document.getElementById("btn-refresh-covers").addEventListener("click", refreshCovers);
 document.getElementById("btn-read-uid").addEventListener("click", readUid);
 document.getElementById("btn-resolve").addEventListener("click", resolveMa);
 els.form.addEventListener("submit", saveCard);

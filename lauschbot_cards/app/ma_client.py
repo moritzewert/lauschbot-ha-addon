@@ -189,28 +189,62 @@ def _extract_cover_url(item: dict[str, Any], ma_url: str) -> str:
     if isinstance(images, str):
         candidates.append(images)
     elif isinstance(images, dict):
-        for key in ("url", "path", "uri"):
-            if images.get(key):
-                candidates.append(str(images[key]))
+        candidates.extend(_image_dict_candidates(images))
     elif isinstance(images, list):
         for image in images:
             if isinstance(image, str):
                 candidates.append(image)
             elif isinstance(image, dict):
-                for key in ("url", "path", "uri"):
-                    if image.get(key):
-                        candidates.append(str(image[key]))
-                        break
+                candidates.extend(_image_dict_candidates(image))
 
     if not candidates:
         return ""
 
-    url = candidates[0]
+    # Prefer absolute http(s), then MA-relative paths, then anything else
+    absolute = [c for c in candidates if c.startswith("http://") or c.startswith("https://")]
+    relative = [c for c in candidates if c.startswith("/")]
+    ordered = absolute or relative or candidates
+    return _absolutize_cover_url(ordered[0], ma_url)
+
+
+def _image_dict_candidates(image: dict[str, Any]) -> list[str]:
+    """Collect cover URL candidates from a MA MediaItemImage-like dict."""
+    found: list[str] = []
+    for key in ("url", "uri"):
+        value = image.get(key)
+        if value:
+            found.append(str(value))
+    path = image.get("path")
+    if path:
+        text = str(path)
+        if text.startswith("http://") or text.startswith("https://") or text.startswith("/"):
+            found.append(text)
+        else:
+            # Provider-relative path — prefer proxy_id when available
+            proxy_id = image.get("proxy_id")
+            if proxy_id:
+                found.append(f"/imageproxy/{proxy_id}")
+            found.append(text)
+    proxy_id = image.get("proxy_id")
+    if proxy_id:
+        proxy_path = f"/imageproxy/{proxy_id}"
+        if proxy_path not in found:
+            found.append(proxy_path)
+    return found
+
+
+def _absolutize_cover_url(url: str, ma_url: str) -> str:
     if url.startswith("http://") or url.startswith("https://"):
         return url
-    if url.startswith("/") and ma_url:
-        return f"{ma_url.rstrip('/')}{url}"
-    return url
+    if not ma_url:
+        return url
+    base = ma_url.rstrip("/")
+    if url.startswith("/"):
+        return f"{base}{url}"
+    if url.startswith("imageproxy/") or url.startswith("imageproxy?"):
+        return f"{base}/{url}"
+    # Provider-relative / opaque path — serve via MA host
+    return f"{base}/{url.lstrip('/')}"
 
 
 def _extract_abs_item_id(item: dict[str, Any]) -> str:

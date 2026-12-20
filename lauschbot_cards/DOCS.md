@@ -35,9 +35,10 @@ Verwalte NFC-Karten für Hörbücher, Alben, Playlists und Titel mit **Music Ass
 ## Nutzung
 
 - **Neue Karte**: UID vom Reader übernehmen, Music-Assistant-Link einfügen → **Auflösen** → speichern
-- **Import**: „Aus Home Assistant importieren“ lädt bestehende `karten`-Einträge aus dem Script
+- **Import**: „Aus Home Assistant importieren“ lädt bestehende `karten`-Einträge aus dem Script und holt fehlende Cover von Music Assistant (wenn `ma_url`/`ma_token` gesetzt)
+- **Cover nachladen**: füllt leere `cover_url`-Felder nachträglich aus Music Assistant nach (auch automatisch im Hintergrund beim Start)
 - **Testen**: startet `music_assistant.play_media` auf `player_entity` (Fallback: Play-Script)
-- Cover-Bilder werden über `./api/cover` proxied, damit HTTPS-Ingress keine Mixed-Content-Blockaden gegen HTTP-MA auslöst
+- Cover-Bilder werden über `./api/cover` proxied (absolute URLs und relative MA-`/imageproxy/…`-Pfade), damit HTTPS-Ingress keine Mixed-Content-Blockaden gegen HTTP-MA auslöst
 
 ## Daten
 
