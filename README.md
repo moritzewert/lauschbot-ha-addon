@@ -33,7 +33,8 @@ Ausführliche Nutzungshinweise: [`lauschbot_cards/DOCS.md`](lauschbot_cards/DOCS
 ## Funktionen
 
 - Kartenliste mit Cover (proxied), Medientyp-Badge, UID, Notiz/Kartennummer
-- Suche, Bearbeiten, Löschen, **Testen**
+- Suche, Bearbeiten, Löschen, **Testen**, **Cover nachladen**
+- Fehlende Cover automatisch von Music Assistant nachladen (Start, Import, manueller Button)
 - **Aktuelle Karte übernehmen** vom NFC-Reader
 - Music-Assistant-Links/URIs auflösen (`library://…`, Provider-URIs, Frontend-Hash-URLs inkl. Instanz-IDs wie `apple_music--…`)
 - Persistenz in `/data/cards.json` + Sync von `sequence[0].variables.karten` im Play-Script
